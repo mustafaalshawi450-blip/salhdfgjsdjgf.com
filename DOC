@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+            // Clear canvas with gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            gradient.addColorStop(0, '#87ceeb');
+            gradient.addColorStop(1, '#e0f6ff');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw obstacles
+            obstacles.forEach(obstacle => {
+                ctx.fillStyle = obstacle.color;
+                ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
+            });
+
+            // Draw ball
+            ctx.save();
+            ctx.translate(ball.x, ball.y);
+            ctx.rotate(rotation);
+            
+            // Ball gradient
+            const ballGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, ball.radius);
+            ballGradient.addColorStop(0, '#ff6b6b');
+            ballGradient.addColorStop(1, '#cc5555');
+            ctx.fillStyle = ballGradient;
+            ctx.beginPath();
+            ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Ball stripes
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(0, 0, ball.radius, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            ctx.restore();
+        }
+
+        function endGame() {
+            gameOver = true;
+            finalScoreValue.textContent = score;
+            gameOverScreen.classList.add('show');
+        }
+
+        function restart() {
+            ball.x = canvas.width / 2;
+            ball.y = 100;
+            ball.velocityX = 0;
+            ball.velocityY = 0;
+            ball.speed = 0;
+            rotation = 0;
+            score = 0;
+            gameOver = false;
+            obstacles = [];
+            obstacleSpawnRate = 0;
+            scoreDisplay.textContent = '0';
+            gameOverScreen.classList.remove('show');
+            gameLoop();
+        }
+
+        function gameLoop() {
+            update();
+            draw();
+            if (!gameOver) {
+                requestAnimationFrame(gameLoop);
+            }
+        }
+
+        restartBtn.addEventListener('click', restart);
+
+        // Start game
+        gameLoop();
+    </script>
+</body>
+</html>
